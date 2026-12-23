@@ -341,6 +341,8 @@ class JoboToolSpec(BaseToolSpec):
             ),
         }
         body.update({k: v for k, v in pairs.items() if v})
+        if a["company_is_agency"] is not None:
+            body["company_is_agency"] = a["company_is_agency"]
         salary: Dict[str, int] = {}
         for key, bound in (("min_salary_usd", "min"), ("max_salary_usd", "max")):
             if a[key] is not None and int(a[key]) < 0:
@@ -433,6 +435,7 @@ class JoboToolSpec(BaseToolSpec):
         language: Optional[StrOrList] = None,
         company_categories: Optional[StrOrList] = None,
         exclude_company_categories: Optional[StrOrList] = None,
+        company_is_agency: Optional[bool] = None,
         min_salary_usd: Optional[int] = None,
         max_salary_usd: Optional[int] = None,
         posted_after: Optional[str] = None,
@@ -497,6 +500,8 @@ class JoboToolSpec(BaseToolSpec):
                 hardware, agency, nonprofit, government, education.
             exclude_company_categories: Leave out these business models,
                 e.g. agency.
+            company_is_agency: false leaves out jobs posted by recruitment and
+                staffing agencies; true returns only theirs. Omit for all jobs.
             min_salary_usd: Minimum annual salary in USD, 0 or more. Jobs
                 without disclosed pay are excluded when a salary bound is set.
             max_salary_usd: Maximum annual salary in USD, 0 or more.
@@ -544,6 +549,7 @@ class JoboToolSpec(BaseToolSpec):
         language: Optional[StrOrList] = None,
         company_categories: Optional[StrOrList] = None,
         exclude_company_categories: Optional[StrOrList] = None,
+        company_is_agency: Optional[bool] = None,
         min_salary_usd: Optional[int] = None,
         max_salary_usd: Optional[int] = None,
         posted_after: Optional[str] = None,

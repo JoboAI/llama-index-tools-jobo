@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **`company_is_agency`** on `search_jobs`: `False` leaves out jobs posted by recruitment and
+  staffing agencies, `True` returns only theirs.
+
 ## 0.3.0
 
 ### Added
