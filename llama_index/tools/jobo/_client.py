@@ -39,7 +39,7 @@ from llama_index.tools.jobo.errors import (
     field_errors,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 DEFAULT_BASE_URL = "https://connect.jobo.world"
 DEFAULT_TIMEOUT = 30.0
