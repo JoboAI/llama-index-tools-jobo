@@ -158,7 +158,7 @@ What this package does about it: the agent asks for 5 jobs by default, every cal
 
 ### Sandbox keys
 
-A sandbox key (`jbe_test_...`) is free and returns fictional jobs in the real response shape. The sandbox serves job search and job lookups only. With a sandbox key, `find_companies`, `find_filter_values` and `find_locations` do not raise: they return a message telling the agent the lookup is unavailable and what to do instead. `get_hiring_signals` does the same: it tells the agent that hiring signals need a live key and not to call it again. See the [sandbox docs](https://jobo.world/docs/sandbox).
+Sandbox keys (`jbe_test_...`) have been retired and are refused with `401`. Use a live key (`jbe_live_...`).
 
 ## Errors and retries
 
